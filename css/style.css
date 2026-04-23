@@ -1,0 +1,249 @@
+/* ==================================================
+RESET
+================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ==================================================
+BASE
+================================================== */
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  background: #0f0f0f;
+  color: #fff;
+}
+
+/* ==================================================
+APP CONTAINER
+================================================== */
+.app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ==================================================
+CARROSSEL (FLUXO ENTRE TELAS)
+================================================== */
+.track {
+  display: flex;
+  width: 400vw;
+  height: 100vh;
+  transition: transform 0.6s ease;
+  will-change: transform;
+}
+
+/* ==================================================
+TELAS (CARDS PRINCIPAIS)
+================================================== */
+.card {
+  width: 100vw;
+  height: 100vh;
+  flex: 0 0 100vw;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+  background: #1a1a1a;
+  text-align: center;
+}
+
+/* ==================================================
+INPUTS
+================================================== */
+.input-group {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #2a2a2a;
+  color: white;
+  outline: none;
+}
+
+/* ==================================================
+BOTÕES
+================================================== */
+button {
+  padding: 12px;
+  width: 100%;
+  max-width: 320px;
+  border: none;
+  border-radius: 10px;
+  background: #a855f7;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+
+button:hover {
+  background: #9333ea;
+  transform: scale(1.02);
+}
+
+/* ==================================================
+MENSAGENS
+================================================== */
+.mensagem {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #ff4d4d;
+}
+
+/* ==================================================
+RESULTADO (BASE)
+================================================== */
+strong {
+  color: #a855f7;
+}
+
+/* ==================================================
+STEP 3 - SIMULAÇÃO
+================================================== */
+#step-3 {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60px 20px;
+}
+
+#step-3 input#emprestimo {
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 15px;
+}
+
+/* ==================================================
+TABELA DE PROPOSTAS
+================================================== */
+.tabela {
+  margin: 20px auto 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ==================================================
+CARD DE RESULTADO
+================================================== */
+.card-resultado {
+  background: linear-gradient(145deg, #1b1b1b, #111);
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  transition: 0.2s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-resultado:hover {
+  transform: scale(1.03);
+  border-color: #a855f7;
+}
+
+.card-resultado.melhor {
+  border: 1px solid #a855f7;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.2);
+}
+
+.card-resultado strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.card-resultado small {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.card-resultado button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  font-size: 12px;
+}
+
+/* ==================================================
+LOADING / IA ANIMATIONS
+================================================== */
+.loading::after {
+  content: '';
+  display: inline-block;
+  animation: dots 1.2s infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* ==================================================
+GLOW / IA ANALISANDO
+================================================== */
+.analyzing {
+  animation: glowPulse 1.2s infinite;
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 0px #a855f7; }
+  50% { box-shadow: 0 0 25px #a855f7; }
+  100% { box-shadow: 0 0 0px #a855f7; }
+}
+
+/* ==================================================
+BARRA DE PROGRESSO
+================================================== */
+#barra-container {
+  width: 100%;
+  max-width: 320px;
+  height: 6px;
+  background: #2a2a2a;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+#barra {
+  width: 0%;
+  height: 100%;
+  background: #a855f7;
+  transition: width 0.2s linear;
+}
+
+/* ==================================================
+RESPONSIVO
+================================================== */
+@media (max-width: 500px) {
+  .tabela {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+  }
+}

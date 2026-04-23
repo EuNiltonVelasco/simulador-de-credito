@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Crédito 3.0</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <main class="app">
+
+    <div class="track" id="track">
+
+      <!-- =======================
+      STEP 1 - DADOS DO CLIENTE
+      ======================== -->
+      <section id="step-1" class="card">
+
+        <h1>Simulador de Crédito</h1>
+
+        <div class="input-group">
+          <label>Nome do Cliente</label>
+          <input type="text" id="nome" placeholder="Digite seu nome">
+        </div>
+
+        <div class="input-group">
+          <label>Salário</label>
+          <input type="number" id="salario" placeholder="R$ 0,00">
+        </div>
+
+        <button id="btn-analisar">Analisar</button>
+
+        <p id="mensagem"></p>
+
+        <div id="barra-container">
+          <div id="barra"></div>
+        </div>
+
+      </section>
+
+      <!-- =======================
+      STEP 2 - ANÁLISE
+      ======================== -->
+      <section id="step-2" class="card">
+
+        <h1>Análise de Crédito</h1>
+
+        <p id="res-nome"></p>
+
+        <p>Limite: <span id="res-limite"></span></p>
+
+        <p id="res-min"></p>
+        <p id="res-max"></p>
+
+        <button id="btn-ir-simulacao">Ir para simulação</button>
+
+      </section>
+
+      <!-- =======================
+      STEP 3 - SIMULAÇÃO
+      ======================== -->
+      <section id="step-3" class="card">
+
+        <h1>Simulação de Empréstimo</h1>
+        <h2>Digite o valor desejado</h2>
+
+        <div class="input-group">
+          <input type="number" id="emprestimo" placeholder="Valor do empréstimo">
+        </div>
+
+        <button id="btn-simular">Simular</button>
+
+        <p id="msg-emprestimo" class="mensagem"></p>
+
+        <div id="tabela" class="tabela"></div>
+
+      </section>
+
+      <!-- =======================
+      STEP 4 - CONTRATO FINAL
+      ======================== -->
+      <section id="step-4" class="card">
+
+        <h1>Contrato Final</h1>
+
+        <div id="contrato-info"></div>
+
+        <div id="resumo-final"></div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
